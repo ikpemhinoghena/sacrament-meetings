@@ -5,12 +5,14 @@ import { connection } from 'next/server';
 import EditMeetingForm from '@/components/EditMeetingForm';
 import ResetWhenHidden from '@/components/ResetWhenHidden';
 import { getMeetingById } from '@/lib/meetings-db';
+import { requireAuth } from '@/lib/require-auth';
 import { formatDate, meetingLabels, parseMeetingId } from '@/lib/dates';
 
 export const metadata: Metadata = { title: 'Edit meeting' };
 
 async function EditMeeting({ params }: PageProps<'/meetings/[id]/edit'>): Promise<ReactElement> {
   await connection();
+  await requireAuth();
   const id = parseMeetingId((await params).id);
   if (id === null) notFound();
   const meeting = await getMeetingById(id);

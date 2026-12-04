@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import * as db from './meetings-db';
 import { parseMeetingId } from './dates';
+import { requireAuth } from './require-auth';
 import type { MeetingFormState, MeetingFormValues, SpeakerValues } from './meeting-form';
 
 const meetingTypes = ['regular', 'testimony', 'stake', 'general', 'special'] as const;
@@ -111,6 +112,7 @@ function fieldErrors(error: z.ZodError): Record<string, string[]> {
 const invalidMessage = 'Please correct the highlighted fields and try again.';
 
 export async function createMeeting(prevState: MeetingFormState, formData: FormData): Promise<MeetingFormState> {
+  await requireAuth();
   const values = readMeetingForm(formData);
   const parsed = validate(values);
   if (!parsed.success) return { message: invalidMessage, errors: fieldErrors(parsed.error), values };
@@ -126,6 +128,7 @@ export async function createMeeting(prevState: MeetingFormState, formData: FormD
 }
 
 export async function updateMeeting(id: number, prevState: MeetingFormState, formData: FormData): Promise<MeetingFormState> {
+  await requireAuth();
   const values = readMeetingForm(formData);
   const meetingId = parseMeetingId(String(id));
   if (meetingId === null) return { message: 'This meeting could not be found.', errors: {}, values };
@@ -146,6 +149,7 @@ export async function updateMeeting(id: number, prevState: MeetingFormState, for
 }
 
 export async function deleteMeeting(formData: FormData): Promise<void> {
+  await requireAuth();
   const id = parseMeetingId(text(formData, 'id'));
   if (id === null) throw new Error('This meeting could not be found.');
   try {

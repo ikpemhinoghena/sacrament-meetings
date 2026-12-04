@@ -9,8 +9,16 @@ import './globals.css';
 const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: { default: 'Palm Grove Ward | Meeting Planner', template: '%s | Palm Grove Ward' },
-  description: 'View and print meeting programs for Palm Grove Ward, Lagos.',
+  metadataBase: new URL('https://sacrament-meetings-theta-dun.vercel.app'),
+  title: { default: 'Sacrament Meeting Planner', template: '%s | Sacrament Meeting Planner' },
+  description: 'Find Sunday worship programs for Palm Grove Ward, Lagos. Browse hymns, prayers and messages, print meeting agendas, and sign in for bishopric planning.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Sacrament Meeting Planner',
+    title: 'Sacrament Meeting Planner',
+    description: 'Sunday worship programs, hymns, prayers and messages for Palm Grove Ward, Lagos.',
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Palm Grove Ward Sacrament Meeting Planner' }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>): ReactElement {
